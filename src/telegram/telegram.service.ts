@@ -15,6 +15,7 @@ interface LeadNotification {
         title: string;
         slug: string;
         category?: { slug: string } | null;
+        images?: { url: string }[];
     } | null;
 }
 
@@ -63,9 +64,15 @@ export class TelegramService {
 Pixel: ${pixel}${utm ? `\n🎯 <b>Реклама:</b> ${utm}` : ''}
     `.trim();
 
-        await this.send(text, crmAppUrl && crmToken ? {
+        const replyMarkup = crmAppUrl && crmToken ? {
             inline_keyboard: [[{ text: 'Створити прорахунок', url: `${crmAppUrl}/order-estimation?siteLeadId=${encodeURIComponent(lead.id)}` }]],
-        } : undefined);
+        } : undefined;
+
+        // Заявка з товаром — фото товару з текстом у підписі. Підпис Telegram — до 1024 символів;
+        // довший текст або фото не прийняте — звичайне повідомлення, як раніше.
+        const photo = lead.product?.images?.[0]?.url;
+        if (photo && text.length <= 1024 && (await this.call('sendPhoto', { photo, caption: text, replyMarkup }))) return;
+        await this.send(text, replyMarkup);
     }
 
     // Повертає true, лише якщо Telegram прийняв повідомлення
@@ -78,16 +85,19 @@ Pixel: ${pixel}${utm ? `\n🎯 <b>Реклама:</b> ${utm}` : ''}
         return this.send(`⏰ <b>Необроблені заявки (понад 30 хв)</b>\n\n${lines.join('\n')}`);
     }
 
-    private async send(text: string, replyMarkup?: object): Promise<boolean> {
+    private send(text: string, replyMarkup?: object): Promise<boolean> {
+        return this.call('sendMessage', { text, disable_web_page_preview: true, replyMarkup });
+    }
+
+    private async call(method: 'sendMessage' | 'sendPhoto', { replyMarkup, ...payload }: Record<string, unknown> & { replyMarkup?: object }): Promise<boolean> {
         try {
-            const response = await fetch(`https://api.telegram.org/bot${this.botToken}/sendMessage`, {
+            const response = await fetch(`https://api.telegram.org/bot${this.botToken}/${method}`, {
                 method: 'POST',
                 headers: { 'Content-Type': 'application/json' },
                 body: JSON.stringify({
                     chat_id: this.chatId,
-                    text,
+                    ...payload,
                     parse_mode: 'HTML',
-                    disable_web_page_preview: true,
                     ...(replyMarkup && { reply_markup: replyMarkup }),
                 }),
             });

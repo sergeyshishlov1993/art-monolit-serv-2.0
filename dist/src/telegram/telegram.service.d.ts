@@ -15,6 +15,9 @@ interface LeadNotification {
         category?: {
             slug: string;
         } | null;
+        images?: {
+            url: string;
+        }[];
     } | null;
 }
 export declare class TelegramService {
@@ -32,5 +35,6 @@ export declare class TelegramService {
         createdAt: Date;
     }[]): Promise<boolean>;
     private send;
+    private call;
 }
 export {};

@@ -47,9 +47,13 @@ let TelegramService = TelegramService_1 = class TelegramService {
 📍 <b>Джерело:</b> ${lead.source ? escapeHtml(lead.source) : '—'}
 Pixel: ${pixel}${utm ? `\n🎯 <b>Реклама:</b> ${utm}` : ''}
     `.trim();
-        await this.send(text, crmAppUrl && crmToken ? {
+        const replyMarkup = crmAppUrl && crmToken ? {
             inline_keyboard: [[{ text: 'Створити прорахунок', url: `${crmAppUrl}/order-estimation?siteLeadId=${encodeURIComponent(lead.id)}` }]],
-        } : undefined);
+        } : undefined;
+        const photo = lead.product?.images?.[0]?.url;
+        if (photo && text.length <= 1024 && (await this.call('sendPhoto', { photo, caption: text, replyMarkup })))
+            return;
+        await this.send(text, replyMarkup);
     }
     async sendOverdueLeadsReminder(leads) {
         const lines = leads.map((lead) => {
@@ -58,16 +62,18 @@ Pixel: ${pixel}${utm ? `\n🎯 <b>Реклама:</b> ${utm}` : ''}
         });
         return this.send(`⏰ <b>Необроблені заявки (понад 30 хв)</b>\n\n${lines.join('\n')}`);
     }
-    async send(text, replyMarkup) {
+    send(text, replyMarkup) {
+        return this.call('sendMessage', { text, disable_web_page_preview: true, replyMarkup });
+    }
+    async call(method, { replyMarkup, ...payload }) {
         try {
-            const response = await fetch(`https://api.telegram.org/bot${this.botToken}/sendMessage`, {
+            const response = await fetch(`https://api.telegram.org/bot${this.botToken}/${method}`, {
                 method: 'POST',
                 headers: { 'Content-Type': 'application/json' },
                 body: JSON.stringify({
                     chat_id: this.chatId,
-                    text,
+                    ...payload,
                     parse_mode: 'HTML',
-                    disable_web_page_preview: true,
                     ...(replyMarkup && { reply_markup: replyMarkup }),
                 }),
             });
