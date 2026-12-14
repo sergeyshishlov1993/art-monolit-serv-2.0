@@ -10,6 +10,8 @@ const PRODUCT_SELECT = {
     title: true,
     slug: true,
     category: { select: { slug: true } },
+    // Главное фото — для конструктора макета в CRM
+    images: { orderBy: { isMain: 'desc' }, take: 1, select: { url: true } },
 } as const
 
 type LeadStatus = 'NEW' | 'IN_PROGRESS' | 'DONE' | 'CANCELED'

@@ -14,6 +14,9 @@ export declare class LeadsController {
                 slug: string;
             };
             id: string;
+            images: {
+                url: string;
+            }[];
         } | null;
     } & {
         number: number;
@@ -73,6 +76,9 @@ export declare class LeadsController {
                 slug: string;
             };
             id: string;
+            images: {
+                url: string;
+            }[];
         } | null;
     } & {
         number: number;
@@ -103,6 +109,9 @@ export declare class LeadsController {
                 slug: string;
             };
             id: string;
+            images: {
+                url: string;
+            }[];
         } | null;
     } & {
         number: number;
@@ -155,7 +164,9 @@ export declare class CrmLeadsController {
         name: string;
         phone: string;
         comment: string | null;
+        productId: string | null;
         productTitle: string | null;
+        productImageUrl: string | null;
         productUrl: string | null;
         city: string | null;
         utmSource: string | null;

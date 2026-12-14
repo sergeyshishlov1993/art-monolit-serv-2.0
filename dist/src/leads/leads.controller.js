@@ -124,7 +124,9 @@ let CrmLeadsController = class CrmLeadsController {
             name: lead.name,
             phone: lead.phone,
             comment: lead.message ?? null,
+            productId: product?.id ?? null,
             productTitle: product?.title ?? null,
+            productImageUrl: product?.images[0]?.url ?? null,
             productUrl: product
                 ? `${baseUrl}/catalog/${encodeURIComponent(product.category?.slug ?? '')}/${encodeURIComponent(product.slug)}`
                 : null,

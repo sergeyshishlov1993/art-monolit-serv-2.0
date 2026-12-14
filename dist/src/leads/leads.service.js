@@ -19,6 +19,7 @@ const PRODUCT_SELECT = {
     title: true,
     slug: true,
     category: { select: { slug: true } },
+    images: { orderBy: { isMain: 'desc' }, take: 1, select: { url: true } },
 };
 const cleanTrackingValue = (value, maxLength) => {
     if (typeof value !== 'string')

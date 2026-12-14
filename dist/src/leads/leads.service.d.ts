@@ -51,6 +51,9 @@ export declare class LeadsService {
                 slug: string;
             };
             id: string;
+            images: {
+                url: string;
+            }[];
         } | null;
     } & {
         number: number;
@@ -81,6 +84,9 @@ export declare class LeadsService {
                 slug: string;
             };
             id: string;
+            images: {
+                url: string;
+            }[];
         } | null;
     } & {
         number: number;
@@ -113,6 +119,9 @@ export declare class LeadsService {
                 slug: string;
             };
             id: string;
+            images: {
+                url: string;
+            }[];
         } | null;
     } & {
         number: number;
