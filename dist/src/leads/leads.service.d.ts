@@ -6,6 +6,7 @@ import { SiteSettingsService } from '../site-settings/site-settings.service';
 type FindAllFilters = {
     status?: string;
     source?: string;
+    city?: string;
     search?: string;
     page?: number;
     limit?: number;

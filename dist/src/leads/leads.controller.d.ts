@@ -160,9 +160,51 @@ export declare class CrmLeadsController {
     private readonly leadsService;
     private readonly configService;
     constructor(leadsService: LeadsService, configService: ConfigService);
+    private checkToken;
+    list(request: Request, status?: string, city?: string, search?: string, page?: string): Promise<{
+        items: Awaited<ReturnType<LeadsService["findById"]>>[];
+        total: number;
+        page: number;
+        limit: number;
+        totalPages: number;
+    }>;
+    update(id: string, dto: UpdateLeadDto, request: Request): Promise<{
+        product: {
+            title: string;
+            slug: string;
+            category: {
+                slug: string;
+            };
+            id: string;
+            images: {
+                url: string;
+            }[];
+        } | null;
+    } & {
+        number: number;
+        phone: string;
+        adminComment: string | null;
+        productId: string | null;
+        id: string;
+        createdAt: Date;
+        updatedAt: Date;
+        name: string;
+        message: string | null;
+        source: string;
+        pixel: string | null;
+        utmSource: string | null;
+        utmMedium: string | null;
+        utmCampaign: string | null;
+        utmContent: string | null;
+        entryPath: string | null;
+        city: string | null;
+        status: import(".prisma/client").$Enums.LeadStatus;
+        reminderSentAt: Date | null;
+    }>;
     findForCrm(id: string, request: Request): Promise<{
         name: string;
         phone: string;
+        status: import(".prisma/client").$Enums.LeadStatus;
         comment: string | null;
         productId: string | null;
         productTitle: string | null;

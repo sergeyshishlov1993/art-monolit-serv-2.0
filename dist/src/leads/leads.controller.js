@@ -112,17 +112,29 @@ let CrmLeadsController = class CrmLeadsController {
         this.leadsService = leadsService;
         this.configService = configService;
     }
-    async findForCrm(id, request) {
+    checkToken(request) {
         const token = this.configService.get('CRM_INTEGRATION_TOKEN');
         if (!token || request.headers.authorization !== `Bearer ${token}`) {
             throw new common_1.UnauthorizedException();
         }
+    }
+    list(request, status, city, search, page) {
+        this.checkToken(request);
+        return this.leadsService.findAll({ status, city, search, page: page ? parseInt(page, 10) : undefined });
+    }
+    update(id, dto, request) {
+        this.checkToken(request);
+        return this.leadsService.update(id, dto);
+    }
+    async findForCrm(id, request) {
+        this.checkToken(request);
         const lead = await this.leadsService.findById(id);
         const product = lead.product;
         const baseUrl = this.configService.get('SITE_URL', 'https://www.art-monolit.com.ua').replace(/\/$/, '');
         return {
             name: lead.name,
             phone: lead.phone,
+            status: lead.status,
             comment: lead.message ?? null,
             productId: product?.id ?? null,
             productTitle: product?.title ?? null,
@@ -140,6 +152,26 @@ let CrmLeadsController = class CrmLeadsController {
     }
 };
 exports.CrmLeadsController = CrmLeadsController;
+__decorate([
+    (0, common_1.Get)('list'),
+    __param(0, (0, common_1.Req)()),
+    __param(1, (0, common_1.Query)('status')),
+    __param(2, (0, common_1.Query)('city')),
+    __param(3, (0, common_1.Query)('search')),
+    __param(4, (0, common_1.Query)('page')),
+    __metadata("design:type", Function),
+    __metadata("design:paramtypes", [Object, String, String, String, String]),
+    __metadata("design:returntype", void 0)
+], CrmLeadsController.prototype, "list", null);
+__decorate([
+    (0, common_1.Put)(':id'),
+    __param(0, (0, common_1.Param)('id', common_1.ParseUUIDPipe)),
+    __param(1, (0, common_1.Body)()),
+    __param(2, (0, common_1.Req)()),
+    __metadata("design:type", Function),
+    __metadata("design:paramtypes", [String, update_lead_dto_1.UpdateLeadDto, Object]),
+    __metadata("design:returntype", void 0)
+], CrmLeadsController.prototype, "update", null);
 __decorate([
     (0, common_1.Get)(':id'),
     __param(0, (0, common_1.Param)('id', common_1.ParseUUIDPipe)),

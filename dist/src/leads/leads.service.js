@@ -48,6 +48,7 @@ let LeadsService = class LeadsService {
         const where = {
             ...(filters.status && { status: filters.status }),
             ...(filters.source && { source: filters.source }),
+            ...(filters.city && { city: filters.city }),
             ...(filters.search && {
                 OR: [
                     { name: { contains: filters.search, mode: 'insensitive' } },

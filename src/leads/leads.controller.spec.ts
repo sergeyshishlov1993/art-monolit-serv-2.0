@@ -9,4 +9,10 @@ describe('CrmLeadsController route', () => {
         expect(methodPath).toBe(':id');
         expect(`api/${controllerPath}/:id`).toBe('api/leads/crm/:id');
     });
+
+    it('declares list before :id so "list" is not parsed as a lead id', () => {
+        const methods = Object.getOwnPropertyNames(CrmLeadsController.prototype);
+        expect(Reflect.getMetadata(PATH_METADATA, CrmLeadsController.prototype.list)).toBe('list');
+        expect(methods.indexOf('list')).toBeLessThan(methods.indexOf('findForCrm'));
+    });
 });

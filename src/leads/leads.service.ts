@@ -19,6 +19,7 @@ type LeadStatus = 'NEW' | 'IN_PROGRESS' | 'DONE' | 'CANCELED'
 type FindAllFilters = {
     status?: string
     source?: string
+    city?: string
     search?: string
     page?: number
     limit?: number
@@ -61,6 +62,7 @@ export class LeadsService {
         const where = {
             ...(filters.status && { status: filters.status as LeadStatus }),
             ...(filters.source && { source: filters.source }),
+            ...(filters.city && { city: filters.city }),
             ...(filters.search && {
                 OR: [
                     { name: { contains: filters.search, mode: 'insensitive' as const } },
