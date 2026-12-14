@@ -1,3 +1,5 @@
+import { ConfigService } from '@nestjs/config';
+import { Request } from 'express';
 import { LeadsService } from './leads.service';
 import { CreateLeadDto } from './dto/create-lead.dto';
 import { UpdateLeadDto } from './dto/update-lead.dto';
@@ -6,30 +8,33 @@ export declare class LeadsController {
     constructor(leadsService: LeadsService);
     create(dto: CreateLeadDto): Promise<({
         product: {
+            title: string;
+            slug: string;
             category: {
                 slug: string;
             };
             id: string;
-            slug: string;
-            title: string;
         } | null;
     } & {
         number: number;
+        phone: string;
+        adminComment: string | null;
+        productId: string | null;
         id: string;
         createdAt: Date;
         updatedAt: Date;
         name: string;
-        productId: string | null;
-        phone: string;
         message: string | null;
-        status: import(".prisma/client").$Enums.LeadStatus;
         source: string;
         pixel: string | null;
-        adminComment: string | null;
-        reminderSentAt: Date | null;
         utmSource: string | null;
         utmMedium: string | null;
         utmCampaign: string | null;
+        utmContent: string | null;
+        entryPath: string | null;
+        city: string | null;
+        status: import(".prisma/client").$Enums.LeadStatus;
+        reminderSentAt: Date | null;
     }) | {
         ok: boolean;
     }>;
@@ -62,74 +67,101 @@ export declare class LeadsController {
     }>;
     findById(id: string): Promise<{
         product: {
+            title: string;
+            slug: string;
             category: {
                 slug: string;
             };
             id: string;
-            slug: string;
-            title: string;
         } | null;
     } & {
         number: number;
+        phone: string;
+        adminComment: string | null;
+        productId: string | null;
         id: string;
         createdAt: Date;
         updatedAt: Date;
         name: string;
-        productId: string | null;
-        phone: string;
         message: string | null;
-        status: import(".prisma/client").$Enums.LeadStatus;
         source: string;
         pixel: string | null;
-        adminComment: string | null;
-        reminderSentAt: Date | null;
         utmSource: string | null;
         utmMedium: string | null;
         utmCampaign: string | null;
+        utmContent: string | null;
+        entryPath: string | null;
+        city: string | null;
+        status: import(".prisma/client").$Enums.LeadStatus;
+        reminderSentAt: Date | null;
     }>;
     update(id: string, dto: UpdateLeadDto): Promise<{
         product: {
+            title: string;
+            slug: string;
             category: {
                 slug: string;
             };
             id: string;
-            slug: string;
-            title: string;
         } | null;
     } & {
         number: number;
+        phone: string;
+        adminComment: string | null;
+        productId: string | null;
         id: string;
         createdAt: Date;
         updatedAt: Date;
         name: string;
-        productId: string | null;
-        phone: string;
         message: string | null;
-        status: import(".prisma/client").$Enums.LeadStatus;
         source: string;
         pixel: string | null;
-        adminComment: string | null;
-        reminderSentAt: Date | null;
         utmSource: string | null;
         utmMedium: string | null;
         utmCampaign: string | null;
+        utmContent: string | null;
+        entryPath: string | null;
+        city: string | null;
+        status: import(".prisma/client").$Enums.LeadStatus;
+        reminderSentAt: Date | null;
     }>;
     remove(id: string): Promise<{
         number: number;
+        phone: string;
+        adminComment: string | null;
+        productId: string | null;
         id: string;
         createdAt: Date;
         updatedAt: Date;
         name: string;
-        productId: string | null;
-        phone: string;
         message: string | null;
-        status: import(".prisma/client").$Enums.LeadStatus;
         source: string;
         pixel: string | null;
-        adminComment: string | null;
-        reminderSentAt: Date | null;
         utmSource: string | null;
         utmMedium: string | null;
         utmCampaign: string | null;
+        utmContent: string | null;
+        entryPath: string | null;
+        city: string | null;
+        status: import(".prisma/client").$Enums.LeadStatus;
+        reminderSentAt: Date | null;
+    }>;
+}
+export declare class CrmLeadsController {
+    private readonly leadsService;
+    private readonly configService;
+    constructor(leadsService: LeadsService, configService: ConfigService);
+    findForCrm(id: string, request: Request): Promise<{
+        name: string;
+        phone: string;
+        comment: string | null;
+        productTitle: string | null;
+        productUrl: string | null;
+        city: string | null;
+        utmSource: string | null;
+        utmMedium: string | null;
+        utmCampaign: string | null;
+        utmContent: string | null;
+        entryPath: string | null;
     }>;
 }

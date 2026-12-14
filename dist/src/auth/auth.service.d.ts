@@ -21,8 +21,8 @@ export declare class AuthService {
         refreshToken: string;
     }>;
     getProfile(userId: string): Promise<{
-        id: string;
         email: string;
+        id: string;
         role: import(".prisma/client").$Enums.AdminRole;
         lastLoginAt: Date | null;
         createdAt: Date;

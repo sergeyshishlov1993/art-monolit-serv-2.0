@@ -2,6 +2,7 @@ import { PrismaService } from '../prisma/prisma.service';
 import { TelegramService } from '../telegram/telegram.service';
 import { CreateLeadDto } from './dto/create-lead.dto';
 import { UpdateLeadDto } from './dto/update-lead.dto';
+import { SiteSettingsService } from '../site-settings/site-settings.service';
 type FindAllFilters = {
     status?: string;
     source?: string;
@@ -19,7 +20,8 @@ type FindAllResult = {
 export declare class LeadsService {
     private readonly prisma;
     private readonly telegramService;
-    constructor(prisma: PrismaService, telegramService: TelegramService);
+    private readonly siteSettingsService;
+    constructor(prisma: PrismaService, telegramService: TelegramService, siteSettingsService: SiteSettingsService);
     findAll(filters: FindAllFilters): Promise<FindAllResult>;
     stats(): Promise<{
         total: number;
@@ -43,104 +45,116 @@ export declare class LeadsService {
     }>;
     findById(id: string): Promise<{
         product: {
+            title: string;
+            slug: string;
             category: {
                 slug: string;
             };
             id: string;
-            slug: string;
-            title: string;
         } | null;
     } & {
         number: number;
+        phone: string;
+        adminComment: string | null;
+        productId: string | null;
         id: string;
         createdAt: Date;
         updatedAt: Date;
         name: string;
-        productId: string | null;
-        phone: string;
         message: string | null;
-        status: import(".prisma/client").$Enums.LeadStatus;
         source: string;
         pixel: string | null;
-        adminComment: string | null;
-        reminderSentAt: Date | null;
         utmSource: string | null;
         utmMedium: string | null;
         utmCampaign: string | null;
+        utmContent: string | null;
+        entryPath: string | null;
+        city: string | null;
+        status: import(".prisma/client").$Enums.LeadStatus;
+        reminderSentAt: Date | null;
     }>;
     create(dto: CreateLeadDto): Promise<({
         product: {
+            title: string;
+            slug: string;
             category: {
                 slug: string;
             };
             id: string;
-            slug: string;
-            title: string;
         } | null;
     } & {
         number: number;
+        phone: string;
+        adminComment: string | null;
+        productId: string | null;
         id: string;
         createdAt: Date;
         updatedAt: Date;
         name: string;
-        productId: string | null;
-        phone: string;
         message: string | null;
-        status: import(".prisma/client").$Enums.LeadStatus;
         source: string;
         pixel: string | null;
-        adminComment: string | null;
-        reminderSentAt: Date | null;
         utmSource: string | null;
         utmMedium: string | null;
         utmCampaign: string | null;
+        utmContent: string | null;
+        entryPath: string | null;
+        city: string | null;
+        status: import(".prisma/client").$Enums.LeadStatus;
+        reminderSentAt: Date | null;
     }) | {
         ok: boolean;
     }>;
     update(id: string, dto: UpdateLeadDto): Promise<{
         product: {
+            title: string;
+            slug: string;
             category: {
                 slug: string;
             };
             id: string;
-            slug: string;
-            title: string;
         } | null;
     } & {
         number: number;
+        phone: string;
+        adminComment: string | null;
+        productId: string | null;
         id: string;
         createdAt: Date;
         updatedAt: Date;
         name: string;
-        productId: string | null;
-        phone: string;
         message: string | null;
-        status: import(".prisma/client").$Enums.LeadStatus;
         source: string;
         pixel: string | null;
-        adminComment: string | null;
-        reminderSentAt: Date | null;
         utmSource: string | null;
         utmMedium: string | null;
         utmCampaign: string | null;
+        utmContent: string | null;
+        entryPath: string | null;
+        city: string | null;
+        status: import(".prisma/client").$Enums.LeadStatus;
+        reminderSentAt: Date | null;
     }>;
     remove(id: string): Promise<{
         number: number;
+        phone: string;
+        adminComment: string | null;
+        productId: string | null;
         id: string;
         createdAt: Date;
         updatedAt: Date;
         name: string;
-        productId: string | null;
-        phone: string;
         message: string | null;
-        status: import(".prisma/client").$Enums.LeadStatus;
         source: string;
         pixel: string | null;
-        adminComment: string | null;
-        reminderSentAt: Date | null;
         utmSource: string | null;
         utmMedium: string | null;
         utmCampaign: string | null;
+        utmContent: string | null;
+        entryPath: string | null;
+        city: string | null;
+        status: import(".prisma/client").$Enums.LeadStatus;
+        reminderSentAt: Date | null;
     }>;
 }
 export {};

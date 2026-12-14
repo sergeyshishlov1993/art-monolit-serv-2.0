@@ -16,12 +16,12 @@ export declare class CategoriesService {
             products: number;
         };
     } & {
+        slug: string;
         id: string;
         isActive: boolean;
         createdAt: Date;
         updatedAt: Date;
         name: string;
-        slug: string;
         description: string | null;
         imageUrl: string | null;
         sortOrder: number;
@@ -29,69 +29,69 @@ export declare class CategoriesService {
     findBySlug(slug: string): Promise<{
         products: ({
             images: {
+                url: string;
+                productId: string;
                 id: string;
                 createdAt: Date;
                 sortOrder: number;
                 isMain: boolean;
-                productId: string;
                 s3Key: string;
-                url: string;
                 alt: string | null;
             }[];
         } & {
+            title: string;
+            slug: string;
+            badges: import(".prisma/client").$Enums.ProductBadge[];
             id: string;
             isActive: boolean;
             createdAt: Date;
             updatedAt: Date;
-            slug: string;
             description: string | null;
             categoryId: string;
-            title: string;
             discountPercent: number | null;
-            badges: import(".prisma/client").$Enums.ProductBadge[];
             seoTitle: string | null;
             seoDescription: string | null;
         })[];
     } & {
+        slug: string;
         id: string;
         isActive: boolean;
         createdAt: Date;
         updatedAt: Date;
         name: string;
-        slug: string;
         description: string | null;
         imageUrl: string | null;
         sortOrder: number;
     }>;
     create(dto: CreateCategoryDto): import(".prisma/client").Prisma.Prisma__CategoryClient<{
+        slug: string;
         id: string;
         isActive: boolean;
         createdAt: Date;
         updatedAt: Date;
         name: string;
-        slug: string;
         description: string | null;
         imageUrl: string | null;
         sortOrder: number;
     }, never, import("@prisma/client/runtime/client").DefaultArgs, import(".prisma/client").Prisma.PrismaClientOptions>;
     update(id: string, dto: UpdateCategoryDto): Promise<{
+        slug: string;
         id: string;
         isActive: boolean;
         createdAt: Date;
         updatedAt: Date;
         name: string;
-        slug: string;
         description: string | null;
         imageUrl: string | null;
         sortOrder: number;
     }>;
     remove(id: string): Promise<{
+        slug: string;
         id: string;
         isActive: boolean;
         createdAt: Date;
         updatedAt: Date;
         name: string;
-        slug: string;
         description: string | null;
         imageUrl: string | null;
         sortOrder: number;

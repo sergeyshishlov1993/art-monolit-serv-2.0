@@ -44,29 +44,37 @@ __decorate([
     __metadata("design:type", String)
 ], CreateLeadDto.prototype, "source", void 0);
 __decorate([
-    (0, class_validator_1.IsOptional)(),
-    (0, class_validator_1.IsString)(),
-    (0, class_validator_1.MaxLength)(200),
-    __metadata("design:type", String)
+    (0, class_validator_1.Allow)(),
+    __metadata("design:type", Object)
 ], CreateLeadDto.prototype, "pixel", void 0);
 __decorate([
-    (0, class_validator_1.IsOptional)(),
-    (0, class_validator_1.IsString)(),
-    (0, class_validator_1.MaxLength)(100),
-    __metadata("design:type", String)
+    (0, class_validator_1.Allow)(),
+    __metadata("design:type", Object)
 ], CreateLeadDto.prototype, "utmSource", void 0);
 __decorate([
-    (0, class_validator_1.IsOptional)(),
-    (0, class_validator_1.IsString)(),
-    (0, class_validator_1.MaxLength)(100),
-    __metadata("design:type", String)
+    (0, class_validator_1.Allow)(),
+    __metadata("design:type", Object)
 ], CreateLeadDto.prototype, "utmMedium", void 0);
 __decorate([
-    (0, class_validator_1.IsOptional)(),
-    (0, class_validator_1.IsString)(),
-    (0, class_validator_1.MaxLength)(100),
-    __metadata("design:type", String)
+    (0, class_validator_1.Allow)(),
+    __metadata("design:type", Object)
 ], CreateLeadDto.prototype, "utmCampaign", void 0);
+__decorate([
+    (0, class_validator_1.Allow)(),
+    __metadata("design:type", Object)
+], CreateLeadDto.prototype, "utmContent", void 0);
+__decorate([
+    (0, class_validator_1.Allow)(),
+    __metadata("design:type", Object)
+], CreateLeadDto.prototype, "entryPath", void 0);
+__decorate([
+    (0, class_validator_1.Allow)(),
+    __metadata("design:type", Object)
+], CreateLeadDto.prototype, "city", void 0);
+__decorate([
+    (0, class_validator_1.Allow)(),
+    __metadata("design:type", Object)
+], CreateLeadDto.prototype, "analyticsConsent", void 0);
 __decorate([
     (0, class_validator_1.IsOptional)(),
     (0, class_validator_1.IsString)(),

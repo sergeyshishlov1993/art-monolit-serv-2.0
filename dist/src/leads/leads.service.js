@@ -13,16 +13,32 @@ exports.LeadsService = void 0;
 const common_1 = require("@nestjs/common");
 const prisma_service_1 = require("../prisma/prisma.service");
 const telegram_service_1 = require("../telegram/telegram.service");
+const site_settings_service_1 = require("../site-settings/site-settings.service");
 const PRODUCT_SELECT = {
     id: true,
     title: true,
     slug: true,
     category: { select: { slug: true } },
 };
+const cleanTrackingValue = (value, maxLength) => {
+    if (typeof value !== 'string')
+        return undefined;
+    const cleaned = value.normalize('NFKC').replace(/[\u0000-\u001f\u007f]/g, '').trim().slice(0, maxLength);
+    return cleaned || undefined;
+};
+const cleanEntryPath = (value) => {
+    const path = cleanTrackingValue(value, 500);
+    if (!path || !/^\/(?!\/)[\p{L}\p{N}_/-]*$/u.test(path))
+        return undefined;
+    if (path.split('/').some((part) => /^\d{7,}$/.test(part) || /^[0-9a-f]{8}-[0-9a-f-]{27,}$/i.test(part)))
+        return undefined;
+    return path;
+};
 let LeadsService = class LeadsService {
-    constructor(prisma, telegramService) {
+    constructor(prisma, telegramService, siteSettingsService) {
         this.prisma = prisma;
         this.telegramService = telegramService;
+        this.siteSettingsService = siteSettingsService;
     }
     async findAll(filters) {
         const page = filters.page && filters.page > 0 ? filters.page : 1;
@@ -105,17 +121,43 @@ let LeadsService = class LeadsService {
         return lead;
     }
     async create(dto) {
-        const { website, ...data } = dto;
+        const { website } = dto;
         if (website) {
             return { ok: true };
         }
+        const requestedCity = typeof dto.city === 'string' && /^[a-z0-9-]{1,50}$/.test(dto.city) ? dto.city : undefined;
+        const stores = requestedCity ? (await this.siteSettingsService.get()).stores : [];
+        const city = requestedCity && stores.some((store) => store.id === requestedCity) ? requestedCity : undefined;
+        const pixel = cleanTrackingValue(dto.pixel, 200);
+        const utmSource = cleanTrackingValue(dto.utmSource, 100);
+        const utmMedium = cleanTrackingValue(dto.utmMedium, 100);
+        const utmCampaign = cleanTrackingValue(dto.utmCampaign, 100);
+        const utmContent = cleanTrackingValue(dto.utmContent, 100);
+        const entryPath = cleanEntryPath(dto.entryPath);
+        const tracking = {
+            ...(pixel !== undefined && { pixel }),
+            ...(utmSource !== undefined && { utmSource }),
+            ...(utmMedium !== undefined && { utmMedium }),
+            ...(utmCampaign !== undefined && { utmCampaign }),
+            ...(utmContent !== undefined && { utmContent }),
+            ...(entryPath !== undefined && { entryPath }),
+        };
         const lead = await this.prisma.lead.create({
-            data,
+            data: {
+                name: dto.name,
+                phone: dto.phone,
+                message: dto.message,
+                productId: dto.productId,
+                source: dto.source,
+                ...(city && { city }),
+                ...tracking,
+            },
             include: {
                 product: { select: PRODUCT_SELECT },
             },
         });
         this.telegramService.sendLeadNotification({
+            id: lead.id,
             name: lead.name,
             phone: lead.phone,
             message: lead.message,
@@ -149,6 +191,7 @@ exports.LeadsService = LeadsService;
 exports.LeadsService = LeadsService = __decorate([
     (0, common_1.Injectable)(),
     __metadata("design:paramtypes", [prisma_service_1.PrismaService,
-        telegram_service_1.TelegramService])
+        telegram_service_1.TelegramService,
+        site_settings_service_1.SiteSettingsService])
 ], LeadsService);
 //# sourceMappingURL=leads.service.js.map

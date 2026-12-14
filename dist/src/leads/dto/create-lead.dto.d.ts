@@ -4,9 +4,13 @@ export declare class CreateLeadDto {
     message?: string;
     productId?: string;
     source?: string;
-    pixel?: string;
-    utmSource?: string;
-    utmMedium?: string;
-    utmCampaign?: string;
+    pixel?: unknown;
+    utmSource?: unknown;
+    utmMedium?: unknown;
+    utmCampaign?: unknown;
+    utmContent?: unknown;
+    entryPath?: unknown;
+    city?: unknown;
+    analyticsConsent?: unknown;
     website?: string;
 }

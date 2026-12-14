@@ -1,4 +1,4 @@
-import { IsString, IsOptional, IsUUID, IsNotEmpty, MaxLength } from 'class-validator';
+import { IsString, IsOptional, IsUUID, IsNotEmpty, MaxLength, Allow } from 'class-validator';
 
 export class CreateLeadDto {
     @IsString()
@@ -25,25 +25,31 @@ export class CreateLeadDto {
     @MaxLength(50)
     source?: string;
 
-    @IsOptional()
-    @IsString()
-    @MaxLength(200)
-    pixel?: string;
+    // Optional metadata is sanitized independently in the service so bad tracking
+    // values never prevent an otherwise valid lead from being saved.
+    @Allow()
+    pixel?: unknown;
 
-    @IsOptional()
-    @IsString()
-    @MaxLength(100)
-    utmSource?: string;
+    @Allow()
+    utmSource?: unknown;
 
-    @IsOptional()
-    @IsString()
-    @MaxLength(100)
-    utmMedium?: string;
+    @Allow()
+    utmMedium?: unknown;
 
-    @IsOptional()
-    @IsString()
-    @MaxLength(100)
-    utmCampaign?: string;
+    @Allow()
+    utmCampaign?: unknown;
+
+    @Allow()
+    utmContent?: unknown;
+
+    @Allow()
+    entryPath?: unknown;
+
+    @Allow()
+    city?: unknown;
+
+    @Allow()
+    analyticsConsent?: unknown;
 
     // Honeypot: людина не бачить це поле, боти його заповнюють
     @IsOptional()

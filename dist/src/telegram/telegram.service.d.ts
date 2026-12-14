@@ -1,5 +1,6 @@
 import { ConfigService } from '@nestjs/config';
 interface LeadNotification {
+    id: string;
     name: string;
     phone: string;
     message?: string | null;

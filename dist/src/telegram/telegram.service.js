@@ -18,9 +18,9 @@ let TelegramService = TelegramService_1 = class TelegramService {
     constructor(configService) {
         this.configService = configService;
         this.logger = new common_1.Logger(TelegramService_1.name);
-        this.siteUrl = 'https://www.art-monolit.com.ua';
         this.botToken = this.configService.getOrThrow('TELEGRAM_BOT_TOKEN');
         this.chatId = this.configService.getOrThrow('TELEGRAM_CHAT_ID');
+        this.siteUrl = this.configService.get('SITE_URL', 'https://www.art-monolit.com.ua');
     }
     async sendLeadNotification(lead) {
         let productLink = '—';
@@ -35,6 +35,8 @@ let TelegramService = TelegramService_1 = class TelegramService {
             .map(escapeHtml)
             .join(' / ');
         const pixel = lead.pixel && lead.pixel !== 'undefined' ? escapeHtml(lead.pixel) : '—';
+        const crmAppUrl = this.configService.get('CRM_APP_URL')?.replace(/\/$/, '');
+        const crmToken = this.configService.get('CRM_INTEGRATION_TOKEN');
         const text = `
 📦 <b>Нове замовлення!</b>
 
@@ -45,7 +47,9 @@ let TelegramService = TelegramService_1 = class TelegramService {
 📍 <b>Джерело:</b> ${lead.source ? escapeHtml(lead.source) : '—'}
 Pixel: ${pixel}${utm ? `\n🎯 <b>Реклама:</b> ${utm}` : ''}
     `.trim();
-        await this.send(text);
+        await this.send(text, crmAppUrl && crmToken ? {
+            inline_keyboard: [[{ text: 'Створити прорахунок', url: `${crmAppUrl}/order-estimation?siteLeadId=${encodeURIComponent(lead.id)}` }]],
+        } : undefined);
     }
     async sendOverdueLeadsReminder(leads) {
         const lines = leads.map((lead) => {
@@ -54,7 +58,7 @@ Pixel: ${pixel}${utm ? `\n🎯 <b>Реклама:</b> ${utm}` : ''}
         });
         return this.send(`⏰ <b>Необроблені заявки (понад 30 хв)</b>\n\n${lines.join('\n')}`);
     }
-    async send(text) {
+    async send(text, replyMarkup) {
         try {
             const response = await fetch(`https://api.telegram.org/bot${this.botToken}/sendMessage`, {
                 method: 'POST',
@@ -64,6 +68,7 @@ Pixel: ${pixel}${utm ? `\n🎯 <b>Реклама:</b> ${utm}` : ''}
                     text,
                     parse_mode: 'HTML',
                     disable_web_page_preview: true,
+                    ...(replyMarkup && { reply_markup: replyMarkup }),
                 }),
             });
             if (!response.ok) {

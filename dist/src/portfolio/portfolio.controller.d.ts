@@ -21,30 +21,30 @@ export declare class PortfolioController {
     }>;
     findAll(categoryId?: string, targetGroupSlug?: string, materialSlug?: string, all?: string, page?: string, limit?: string): Promise<{
         items: ({
-            category: {
+            materials: {
+                slug: string;
                 id: string;
                 name: string;
+            }[];
+            category: {
                 slug: string;
+                id: string;
+                name: string;
             };
             _count: {
                 images: number;
             };
             targetGroups: {
+                slug: string;
                 id: string;
                 name: string;
-                slug: string;
-            }[];
-            materials: {
-                id: string;
-                name: string;
-                slug: string;
             }[];
             images: {
+                url: string;
                 id: string;
                 createdAt: Date;
                 sortOrder: number;
                 s3Key: string;
-                url: string;
                 alt: string | null;
                 portfolioWorkId: string;
             }[];
@@ -63,27 +63,27 @@ export declare class PortfolioController {
         hasMore: boolean;
     }>;
     findById(id: string): Promise<{
-        category: {
+        materials: {
+            slug: string;
             id: string;
             name: string;
+        }[];
+        category: {
             slug: string;
+            id: string;
+            name: string;
         };
         targetGroups: {
+            slug: string;
             id: string;
             name: string;
-            slug: string;
-        }[];
-        materials: {
-            id: string;
-            name: string;
-            slug: string;
         }[];
         images: {
+            url: string;
             id: string;
             createdAt: Date;
             sortOrder: number;
             s3Key: string;
-            url: string;
             alt: string | null;
             portfolioWorkId: string;
         }[];
@@ -96,20 +96,20 @@ export declare class PortfolioController {
         categoryId: string;
     }>;
     create(dto: CreatePortfolioDto): import(".prisma/client").Prisma.Prisma__PortfolioWorkClient<{
-        category: {
+        materials: {
+            slug: string;
             id: string;
             name: string;
+        }[];
+        category: {
             slug: string;
+            id: string;
+            name: string;
         };
         targetGroups: {
+            slug: string;
             id: string;
             name: string;
-            slug: string;
-        }[];
-        materials: {
-            id: string;
-            name: string;
-            slug: string;
         }[];
     } & {
         id: string;
@@ -120,27 +120,27 @@ export declare class PortfolioController {
         categoryId: string;
     }, never, import("@prisma/client/runtime/client").DefaultArgs, import(".prisma/client").Prisma.PrismaClientOptions>;
     update(id: string, dto: UpdatePortfolioDto): Promise<{
-        category: {
+        materials: {
+            slug: string;
             id: string;
             name: string;
+        }[];
+        category: {
             slug: string;
+            id: string;
+            name: string;
         };
         targetGroups: {
+            slug: string;
             id: string;
             name: string;
-            slug: string;
-        }[];
-        materials: {
-            id: string;
-            name: string;
-            slug: string;
         }[];
         images: {
+            url: string;
             id: string;
             createdAt: Date;
             sortOrder: number;
             s3Key: string;
-            url: string;
             alt: string | null;
             portfolioWorkId: string;
         }[];

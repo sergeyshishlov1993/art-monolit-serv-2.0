@@ -186,6 +186,9 @@ model Lead {
   utmSource    String?
   utmMedium    String?
   utmCampaign  String?
+  city         String?
+  utmContent   String?
+  entryPath    String?
   createdAt    DateTime   @default(now())
   updatedAt    DateTime   @updatedAt
   product      Product?   @relation(fields: [productId], references: [id], onDelete: SetNull)

@@ -2,6 +2,7 @@ import { Injectable, Logger } from '@nestjs/common';
 import { ConfigService } from '@nestjs/config';
 
 interface LeadNotification {
+    id: string;
     name: string;
     phone: string;
     message?: string | null;
@@ -25,11 +26,12 @@ export class TelegramService {
     private readonly logger = new Logger(TelegramService.name);
     private readonly botToken: string;
     private readonly chatId: string;
-    private readonly siteUrl = 'https://www.art-monolit.com.ua';
+    private readonly siteUrl: string;
 
     constructor(private configService: ConfigService) {
         this.botToken = this.configService.getOrThrow<string>('TELEGRAM_BOT_TOKEN');
         this.chatId = this.configService.getOrThrow<string>('TELEGRAM_CHAT_ID');
+        this.siteUrl = this.configService.get<string>('SITE_URL', 'https://www.art-monolit.com.ua');
     }
 
     async sendLeadNotification(lead: LeadNotification): Promise<void> {
@@ -47,6 +49,8 @@ export class TelegramService {
             .join(' / ');
 
         const pixel = lead.pixel && lead.pixel !== 'undefined' ? escapeHtml(lead.pixel) : '—';
+        const crmAppUrl = this.configService.get<string>('CRM_APP_URL')?.replace(/\/$/, '');
+        const crmToken = this.configService.get<string>('CRM_INTEGRATION_TOKEN');
 
         const text = `
 📦 <b>Нове замовлення!</b>
@@ -59,7 +63,9 @@ export class TelegramService {
 Pixel: ${pixel}${utm ? `\n🎯 <b>Реклама:</b> ${utm}` : ''}
     `.trim();
 
-        await this.send(text);
+        await this.send(text, crmAppUrl && crmToken ? {
+            inline_keyboard: [[{ text: 'Створити прорахунок', url: `${crmAppUrl}/order-estimation?siteLeadId=${encodeURIComponent(lead.id)}` }]],
+        } : undefined);
     }
 
     // Повертає true, лише якщо Telegram прийняв повідомлення
@@ -72,7 +78,7 @@ Pixel: ${pixel}${utm ? `\n🎯 <b>Реклама:</b> ${utm}` : ''}
         return this.send(`⏰ <b>Необроблені заявки (понад 30 хв)</b>\n\n${lines.join('\n')}`);
     }
 
-    private async send(text: string): Promise<boolean> {
+    private async send(text: string, replyMarkup?: object): Promise<boolean> {
         try {
             const response = await fetch(`https://api.telegram.org/bot${this.botToken}/sendMessage`, {
                 method: 'POST',
@@ -82,6 +88,7 @@ Pixel: ${pixel}${utm ? `\n🎯 <b>Реклама:</b> ${utm}` : ''}
                     text,
                     parse_mode: 'HTML',
                     disable_web_page_preview: true,
+                    ...(replyMarkup && { reply_markup: replyMarkup }),
                 }),
             });
 

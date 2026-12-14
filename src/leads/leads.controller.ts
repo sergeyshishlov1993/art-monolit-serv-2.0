@@ -1,4 +1,6 @@
-import { Controller, Get, Post, Put, Delete, Param, Body, Query, UseGuards } from '@nestjs/common';
+import { Controller, Get, Post, Put, Delete, Param, Body, Query, UseGuards, ParseUUIDPipe, UnauthorizedException, Req } from '@nestjs/common';
+import { ConfigService } from '@nestjs/config';
+import { Request } from 'express';
 import { Throttle, ThrottlerGuard } from '@nestjs/throttler';
 import { LeadsService } from './leads.service';
 import { CreateLeadDto } from './dto/create-lead.dto';
@@ -56,5 +58,41 @@ export class LeadsController {
     @Delete(':id')
     remove(@Param('id') id: string) {
         return this.leadsService.remove(id);
+    }
+}
+
+@Controller('leads/crm')
+export class CrmLeadsController {
+    constructor(
+        private readonly leadsService: LeadsService,
+        private readonly configService: ConfigService,
+    ) {}
+
+    @Get(':id')
+    async findForCrm(@Param('id', ParseUUIDPipe) id: string, @Req() request: Request) {
+        const token = this.configService.get<string>('CRM_INTEGRATION_TOKEN');
+        if (!token || request.headers.authorization !== `Bearer ${token}`) {
+            throw new UnauthorizedException();
+        }
+
+        const lead = await this.leadsService.findById(id);
+        const product = lead.product;
+        const baseUrl = this.configService.get<string>('SITE_URL', 'https://www.art-monolit.com.ua').replace(/\/$/, '');
+
+        return {
+            name: lead.name,
+            phone: lead.phone,
+            comment: lead.message ?? null,
+            productTitle: product?.title ?? null,
+            productUrl: product
+                ? `${baseUrl}/catalog/${encodeURIComponent(product.category?.slug ?? '')}/${encodeURIComponent(product.slug)}`
+                : null,
+            city: lead.city ?? null,
+            utmSource: lead.utmSource ?? null,
+            utmMedium: lead.utmMedium ?? null,
+            utmCampaign: lead.utmCampaign ?? null,
+            utmContent: lead.utmContent ?? null,
+            entryPath: lead.entryPath ?? null,
+        };
     }
 }

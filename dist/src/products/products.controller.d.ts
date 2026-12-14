@@ -27,54 +27,54 @@ export declare class ProductsController {
     }>;
     findAll(categoryId?: string, targetGroupSlug?: string, materialSlug?: string, badge?: string, search?: string, sort?: string, all?: string, page?: string, limit?: string): Promise<{
         items: ({
-            category: {
+            materials: {
+                slug: string;
                 id: string;
                 name: string;
+            }[];
+            category: {
                 slug: string;
+                id: string;
+                name: string;
             };
             _count: {
                 images: number;
             };
             targetGroups: {
+                slug: string;
                 id: string;
                 name: string;
-                slug: string;
-            }[];
-            materials: {
-                id: string;
-                name: string;
-                slug: string;
             }[];
             images: {
+                url: string;
+                productId: string;
                 id: string;
                 createdAt: Date;
                 sortOrder: number;
                 isMain: boolean;
-                productId: string;
                 s3Key: string;
-                url: string;
                 alt: string | null;
             }[];
             specs: {
+                key: string;
+                value: string;
+                productId: string;
                 id: string;
                 createdAt: Date;
                 updatedAt: Date;
                 sortOrder: number;
-                productId: string;
-                key: string;
-                value: string;
             }[];
         } & {
+            title: string;
+            slug: string;
+            badges: import(".prisma/client").$Enums.ProductBadge[];
             id: string;
             isActive: boolean;
             createdAt: Date;
             updatedAt: Date;
-            slug: string;
             description: string | null;
             categoryId: string;
-            title: string;
             discountPercent: number | null;
-            badges: import(".prisma/client").$Enums.ProductBadge[];
             seoTitle: string | null;
             seoDescription: string | null;
         })[];
@@ -85,269 +85,269 @@ export declare class ProductsController {
         hasMore: boolean;
     }>;
     create(dto: CreateProductDto): import(".prisma/client").Prisma.Prisma__ProductClient<{
-        category: {
+        materials: {
+            slug: string;
             id: string;
             name: string;
+        }[];
+        category: {
             slug: string;
+            id: string;
+            name: string;
         };
         targetGroups: {
+            slug: string;
             id: string;
             name: string;
-            slug: string;
-        }[];
-        materials: {
-            id: string;
-            name: string;
-            slug: string;
         }[];
     } & {
+        title: string;
+        slug: string;
+        badges: import(".prisma/client").$Enums.ProductBadge[];
         id: string;
         isActive: boolean;
         createdAt: Date;
         updatedAt: Date;
-        slug: string;
         description: string | null;
         categoryId: string;
-        title: string;
         discountPercent: number | null;
-        badges: import(".prisma/client").$Enums.ProductBadge[];
         seoTitle: string | null;
         seoDescription: string | null;
     }, never, import("@prisma/client/runtime/client").DefaultArgs, import(".prisma/client").Prisma.PrismaClientOptions>;
     addSpec(id: string, dto: CreateSpecDto): Promise<{
+        key: string;
+        value: string;
+        productId: string;
         id: string;
         createdAt: Date;
         updatedAt: Date;
         sortOrder: number;
-        productId: string;
-        key: string;
-        value: string;
     }>;
     updateSpec(specId: string, dto: UpdateSpecDto): Promise<{
+        key: string;
+        value: string;
+        productId: string;
         id: string;
         createdAt: Date;
         updatedAt: Date;
         sortOrder: number;
-        productId: string;
-        key: string;
-        value: string;
     }>;
     removeSpec(specId: string): Promise<{
+        key: string;
+        value: string;
+        productId: string;
         id: string;
         createdAt: Date;
         updatedAt: Date;
         sortOrder: number;
-        productId: string;
-        key: string;
-        value: string;
     }>;
     setMainImage(id: string, imageId: string): Promise<{
-        category: {
+        materials: {
+            slug: string;
             id: string;
             name: string;
+        }[];
+        category: {
             slug: string;
+            id: string;
+            name: string;
         };
         targetGroups: {
+            slug: string;
             id: string;
             name: string;
-            slug: string;
-        }[];
-        materials: {
-            id: string;
-            name: string;
-            slug: string;
         }[];
         images: {
+            url: string;
+            productId: string;
             id: string;
             createdAt: Date;
             sortOrder: number;
             isMain: boolean;
-            productId: string;
             s3Key: string;
-            url: string;
             alt: string | null;
         }[];
         specs: {
+            key: string;
+            value: string;
+            productId: string;
             id: string;
             createdAt: Date;
             updatedAt: Date;
             sortOrder: number;
-            productId: string;
-            key: string;
-            value: string;
         }[];
     } & {
+        title: string;
+        slug: string;
+        badges: import(".prisma/client").$Enums.ProductBadge[];
         id: string;
         isActive: boolean;
         createdAt: Date;
         updatedAt: Date;
-        slug: string;
         description: string | null;
         categoryId: string;
-        title: string;
         discountPercent: number | null;
-        badges: import(".prisma/client").$Enums.ProductBadge[];
         seoTitle: string | null;
         seoDescription: string | null;
     }>;
     update(id: string, dto: UpdateProductDto): Promise<{
-        category: {
+        materials: {
+            slug: string;
             id: string;
             name: string;
+        }[];
+        category: {
             slug: string;
+            id: string;
+            name: string;
         };
         targetGroups: {
+            slug: string;
             id: string;
             name: string;
-            slug: string;
-        }[];
-        materials: {
-            id: string;
-            name: string;
-            slug: string;
         }[];
         images: {
+            url: string;
+            productId: string;
             id: string;
             createdAt: Date;
             sortOrder: number;
             isMain: boolean;
-            productId: string;
             s3Key: string;
-            url: string;
             alt: string | null;
         }[];
         specs: {
+            key: string;
+            value: string;
+            productId: string;
             id: string;
             createdAt: Date;
             updatedAt: Date;
             sortOrder: number;
-            productId: string;
-            key: string;
-            value: string;
         }[];
     } & {
+        title: string;
+        slug: string;
+        badges: import(".prisma/client").$Enums.ProductBadge[];
         id: string;
         isActive: boolean;
         createdAt: Date;
         updatedAt: Date;
-        slug: string;
         description: string | null;
         categoryId: string;
-        title: string;
         discountPercent: number | null;
-        badges: import(".prisma/client").$Enums.ProductBadge[];
         seoTitle: string | null;
         seoDescription: string | null;
     }>;
     remove(id: string): Promise<{
+        title: string;
+        slug: string;
+        badges: import(".prisma/client").$Enums.ProductBadge[];
         id: string;
         isActive: boolean;
         createdAt: Date;
         updatedAt: Date;
-        slug: string;
         description: string | null;
         categoryId: string;
-        title: string;
         discountPercent: number | null;
-        badges: import(".prisma/client").$Enums.ProductBadge[];
         seoTitle: string | null;
         seoDescription: string | null;
     }>;
     findById(id: string): Promise<{
-        category: {
+        materials: {
+            slug: string;
             id: string;
             name: string;
+        }[];
+        category: {
             slug: string;
+            id: string;
+            name: string;
         };
         targetGroups: {
+            slug: string;
             id: string;
             name: string;
-            slug: string;
-        }[];
-        materials: {
-            id: string;
-            name: string;
-            slug: string;
         }[];
         images: {
+            url: string;
+            productId: string;
             id: string;
             createdAt: Date;
             sortOrder: number;
             isMain: boolean;
-            productId: string;
             s3Key: string;
-            url: string;
             alt: string | null;
         }[];
         specs: {
+            key: string;
+            value: string;
+            productId: string;
             id: string;
             createdAt: Date;
             updatedAt: Date;
             sortOrder: number;
-            productId: string;
-            key: string;
-            value: string;
         }[];
     } & {
+        title: string;
+        slug: string;
+        badges: import(".prisma/client").$Enums.ProductBadge[];
         id: string;
         isActive: boolean;
         createdAt: Date;
         updatedAt: Date;
-        slug: string;
         description: string | null;
         categoryId: string;
-        title: string;
         discountPercent: number | null;
-        badges: import(".prisma/client").$Enums.ProductBadge[];
         seoTitle: string | null;
         seoDescription: string | null;
     }>;
     findBySlug(slug: string): Promise<{
-        category: {
+        materials: {
+            slug: string;
             id: string;
             name: string;
+        }[];
+        category: {
             slug: string;
+            id: string;
+            name: string;
         };
         targetGroups: {
+            slug: string;
             id: string;
             name: string;
-            slug: string;
-        }[];
-        materials: {
-            id: string;
-            name: string;
-            slug: string;
         }[];
         images: {
+            url: string;
+            productId: string;
             id: string;
             createdAt: Date;
             sortOrder: number;
             isMain: boolean;
-            productId: string;
             s3Key: string;
-            url: string;
             alt: string | null;
         }[];
         specs: {
+            key: string;
+            value: string;
+            productId: string;
             id: string;
             createdAt: Date;
             updatedAt: Date;
             sortOrder: number;
-            productId: string;
-            key: string;
-            value: string;
         }[];
     } & {
+        title: string;
+        slug: string;
+        badges: import(".prisma/client").$Enums.ProductBadge[];
         id: string;
         isActive: boolean;
         createdAt: Date;
         updatedAt: Date;
-        slug: string;
         description: string | null;
         categoryId: string;
-        title: string;
         discountPercent: number | null;
-        badges: import(".prisma/client").$Enums.ProductBadge[];
         seoTitle: string | null;
         seoDescription: string | null;
     }>;

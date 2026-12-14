@@ -20,30 +20,30 @@ export declare class PortfolioService {
         limit: number;
     }): Promise<{
         items: ({
-            category: {
+            materials: {
+                slug: string;
                 id: string;
                 name: string;
+            }[];
+            category: {
                 slug: string;
+                id: string;
+                name: string;
             };
             _count: {
                 images: number;
             };
             targetGroups: {
+                slug: string;
                 id: string;
                 name: string;
-                slug: string;
-            }[];
-            materials: {
-                id: string;
-                name: string;
-                slug: string;
             }[];
             images: {
+                url: string;
                 id: string;
                 createdAt: Date;
                 sortOrder: number;
                 s3Key: string;
-                url: string;
                 alt: string | null;
                 portfolioWorkId: string;
             }[];
@@ -79,27 +79,27 @@ export declare class PortfolioService {
         }[];
     }>;
     findById(id: string): Promise<{
-        category: {
+        materials: {
+            slug: string;
             id: string;
             name: string;
+        }[];
+        category: {
             slug: string;
+            id: string;
+            name: string;
         };
         targetGroups: {
+            slug: string;
             id: string;
             name: string;
-            slug: string;
-        }[];
-        materials: {
-            id: string;
-            name: string;
-            slug: string;
         }[];
         images: {
+            url: string;
             id: string;
             createdAt: Date;
             sortOrder: number;
             s3Key: string;
-            url: string;
             alt: string | null;
             portfolioWorkId: string;
         }[];
@@ -112,20 +112,20 @@ export declare class PortfolioService {
         categoryId: string;
     }>;
     create(dto: CreatePortfolioDto): Prisma.Prisma__PortfolioWorkClient<{
-        category: {
+        materials: {
+            slug: string;
             id: string;
             name: string;
+        }[];
+        category: {
             slug: string;
+            id: string;
+            name: string;
         };
         targetGroups: {
+            slug: string;
             id: string;
             name: string;
-            slug: string;
-        }[];
-        materials: {
-            id: string;
-            name: string;
-            slug: string;
         }[];
     } & {
         id: string;
@@ -136,27 +136,27 @@ export declare class PortfolioService {
         categoryId: string;
     }, never, import("@prisma/client/runtime/client").DefaultArgs, Prisma.PrismaClientOptions>;
     update(id: string, dto: UpdatePortfolioDto): Promise<{
-        category: {
+        materials: {
+            slug: string;
             id: string;
             name: string;
+        }[];
+        category: {
             slug: string;
+            id: string;
+            name: string;
         };
         targetGroups: {
+            slug: string;
             id: string;
             name: string;
-            slug: string;
-        }[];
-        materials: {
-            id: string;
-            name: string;
-            slug: string;
         }[];
         images: {
+            url: string;
             id: string;
             createdAt: Date;
             sortOrder: number;
             s3Key: string;
-            url: string;
             alt: string | null;
             portfolioWorkId: string;
         }[];

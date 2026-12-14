@@ -22,8 +22,8 @@ export declare class AuthController {
             sub: string;
         };
     }): Promise<{
-        id: string;
         email: string;
+        id: string;
         role: import(".prisma/client").$Enums.AdminRole;
         lastLoginAt: Date | null;
         createdAt: Date;

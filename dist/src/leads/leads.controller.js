@@ -12,8 +12,9 @@ var __param = (this && this.__param) || function (paramIndex, decorator) {
     return function (target, key) { decorator(target, key, paramIndex); }
 };
 Object.defineProperty(exports, "__esModule", { value: true });
-exports.LeadsController = void 0;
+exports.CrmLeadsController = exports.LeadsController = void 0;
 const common_1 = require("@nestjs/common");
+const config_1 = require("@nestjs/config");
 const throttler_1 = require("@nestjs/throttler");
 const leads_service_1 = require("./leads.service");
 const create_lead_dto_1 = require("./dto/create-lead.dto");
@@ -106,4 +107,48 @@ exports.LeadsController = LeadsController = __decorate([
     (0, common_1.Controller)('leads'),
     __metadata("design:paramtypes", [leads_service_1.LeadsService])
 ], LeadsController);
+let CrmLeadsController = class CrmLeadsController {
+    constructor(leadsService, configService) {
+        this.leadsService = leadsService;
+        this.configService = configService;
+    }
+    async findForCrm(id, request) {
+        const token = this.configService.get('CRM_INTEGRATION_TOKEN');
+        if (!token || request.headers.authorization !== `Bearer ${token}`) {
+            throw new common_1.UnauthorizedException();
+        }
+        const lead = await this.leadsService.findById(id);
+        const product = lead.product;
+        const baseUrl = this.configService.get('SITE_URL', 'https://www.art-monolit.com.ua').replace(/\/$/, '');
+        return {
+            name: lead.name,
+            phone: lead.phone,
+            comment: lead.message ?? null,
+            productTitle: product?.title ?? null,
+            productUrl: product
+                ? `${baseUrl}/catalog/${encodeURIComponent(product.category?.slug ?? '')}/${encodeURIComponent(product.slug)}`
+                : null,
+            city: lead.city ?? null,
+            utmSource: lead.utmSource ?? null,
+            utmMedium: lead.utmMedium ?? null,
+            utmCampaign: lead.utmCampaign ?? null,
+            utmContent: lead.utmContent ?? null,
+            entryPath: lead.entryPath ?? null,
+        };
+    }
+};
+exports.CrmLeadsController = CrmLeadsController;
+__decorate([
+    (0, common_1.Get)(':id'),
+    __param(0, (0, common_1.Param)('id', common_1.ParseUUIDPipe)),
+    __param(1, (0, common_1.Req)()),
+    __metadata("design:type", Function),
+    __metadata("design:paramtypes", [String, Object]),
+    __metadata("design:returntype", Promise)
+], CrmLeadsController.prototype, "findForCrm", null);
+exports.CrmLeadsController = CrmLeadsController = __decorate([
+    (0, common_1.Controller)('leads/crm'),
+    __metadata("design:paramtypes", [leads_service_1.LeadsService,
+        config_1.ConfigService])
+], CrmLeadsController);
 //# sourceMappingURL=leads.controller.js.map

@@ -19,7 +19,7 @@ exports.LeadsModule = LeadsModule;
 exports.LeadsModule = LeadsModule = __decorate([
     (0, common_1.Module)({
         imports: [auth_module_1.AuthModule, site_settings_module_1.SiteSettingsModule],
-        controllers: [leads_controller_1.LeadsController],
+        controllers: [leads_controller_1.LeadsController, leads_controller_1.CrmLeadsController],
         providers: [leads_service_1.LeadsService, lead_reminder_service_1.LeadReminderService],
     })
 ], LeadsModule);
