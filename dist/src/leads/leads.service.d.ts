@@ -61,6 +61,7 @@ export declare class LeadsService {
         phone: string;
         adminComment: string | null;
         productId: string | null;
+        email: string | null;
         id: string;
         createdAt: Date;
         updatedAt: Date;
@@ -94,6 +95,7 @@ export declare class LeadsService {
         phone: string;
         adminComment: string | null;
         productId: string | null;
+        email: string | null;
         id: string;
         createdAt: Date;
         updatedAt: Date;
@@ -129,6 +131,7 @@ export declare class LeadsService {
         phone: string;
         adminComment: string | null;
         productId: string | null;
+        email: string | null;
         id: string;
         createdAt: Date;
         updatedAt: Date;
@@ -150,6 +153,7 @@ export declare class LeadsService {
         phone: string;
         adminComment: string | null;
         productId: string | null;
+        email: string | null;
         id: string;
         createdAt: Date;
         updatedAt: Date;

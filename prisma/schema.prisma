@@ -176,6 +176,7 @@ model Lead {
   number       Int        @default(autoincrement())
   name         String
   phone        String
+  email        String?
   message      String?
   productId    String?    @db.Uuid
   status       LeadStatus @default(NEW)

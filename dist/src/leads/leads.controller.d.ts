@@ -23,6 +23,7 @@ export declare class LeadsController {
         phone: string;
         adminComment: string | null;
         productId: string | null;
+        email: string | null;
         id: string;
         createdAt: Date;
         updatedAt: Date;
@@ -85,6 +86,7 @@ export declare class LeadsController {
         phone: string;
         adminComment: string | null;
         productId: string | null;
+        email: string | null;
         id: string;
         createdAt: Date;
         updatedAt: Date;
@@ -118,6 +120,7 @@ export declare class LeadsController {
         phone: string;
         adminComment: string | null;
         productId: string | null;
+        email: string | null;
         id: string;
         createdAt: Date;
         updatedAt: Date;
@@ -139,6 +142,7 @@ export declare class LeadsController {
         phone: string;
         adminComment: string | null;
         productId: string | null;
+        email: string | null;
         id: string;
         createdAt: Date;
         updatedAt: Date;
@@ -185,6 +189,7 @@ export declare class CrmLeadsController {
         phone: string;
         adminComment: string | null;
         productId: string | null;
+        email: string | null;
         id: string;
         createdAt: Date;
         updatedAt: Date;

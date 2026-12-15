@@ -18,9 +18,35 @@ var LeadStatus;
     LeadStatus["DONE"] = "DONE";
     LeadStatus["CANCELED"] = "CANCELED";
 })(LeadStatus || (LeadStatus = {}));
+const IfSent = () => (0, class_validator_1.ValidateIf)((_, value) => value !== undefined);
 class UpdateLeadDto {
 }
 exports.UpdateLeadDto = UpdateLeadDto;
+__decorate([
+    IfSent(),
+    (0, class_validator_1.IsString)(),
+    (0, class_validator_1.IsNotEmpty)(),
+    (0, class_validator_1.MaxLength)(100),
+    __metadata("design:type", String)
+], UpdateLeadDto.prototype, "name", void 0);
+__decorate([
+    IfSent(),
+    (0, class_validator_1.IsString)(),
+    (0, class_validator_1.IsNotEmpty)(),
+    (0, class_validator_1.MaxLength)(30),
+    __metadata("design:type", String)
+], UpdateLeadDto.prototype, "phone", void 0);
+__decorate([
+    (0, class_validator_1.IsOptional)(),
+    (0, class_validator_1.IsEmail)(),
+    __metadata("design:type", Object)
+], UpdateLeadDto.prototype, "email", void 0);
+__decorate([
+    (0, class_validator_1.IsOptional)(),
+    (0, class_validator_1.IsString)(),
+    (0, class_validator_1.MaxLength)(2000),
+    __metadata("design:type", Object)
+], UpdateLeadDto.prototype, "message", void 0);
 __decorate([
     (0, class_validator_1.IsOptional)(),
     (0, class_validator_1.IsEnum)(LeadStatus),
