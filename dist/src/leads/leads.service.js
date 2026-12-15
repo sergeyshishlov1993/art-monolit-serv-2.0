@@ -45,6 +45,10 @@ let LeadsService = class LeadsService {
         const page = filters.page && filters.page > 0 ? filters.page : 1;
         const limit = filters.limit && filters.limit > 0 ? filters.limit : 20;
         const skip = (page - 1) * limit;
+        const digits = /^[\d\s()+-]+$/.test(filters.search ?? '') ? filters.search.replace(/\D/g, '') : '';
+        const byPhone = digits
+            ? await this.prisma.$queryRaw `SELECT id FROM leads WHERE regexp_replace(phone, '[^0-9]', '', 'g') LIKE ${`%${digits}%`}`
+            : [];
         const where = {
             ...(filters.status && { status: filters.status }),
             ...(filters.source && { source: filters.source }),
@@ -52,7 +56,7 @@ let LeadsService = class LeadsService {
             ...(filters.search && {
                 OR: [
                     { name: { contains: filters.search, mode: 'insensitive' } },
-                    { phone: { contains: filters.search } },
+                    { id: { in: byPhone.map((lead) => lead.id) } },
                     { email: { contains: filters.search, mode: 'insensitive' } },
                 ],
             }),

@@ -63,3 +63,28 @@ describe('LeadsService.create', () => {
         expect(data).not.toHaveProperty('entryPath');
     });
 });
+
+describe('LeadsService.findAll', () => {
+    const search = async (value: string) => {
+        const prisma = {
+            lead: { findMany: jest.fn(), count: jest.fn() },
+            $transaction: jest.fn().mockResolvedValue([[], 0]),
+            $queryRaw: jest.fn().mockResolvedValue([{ id: 'lead-1' }]),
+        };
+        await new LeadsService(prisma as never, {} as never, {} as never).findAll({ search: value });
+        return { pattern: prisma.$queryRaw.mock.calls[0]?.[1], or: prisma.lead.findMany.mock.calls[0][0].where.OR };
+    };
+
+    it.each([
+        ['0731519962', '%0731519962%'],
+        ['+380 (73) 151-99-62', '%380731519962%'],
+    ])('шукає телефон %s лише за цифрами', async (value, pattern) => {
+        const result = await search(value);
+        expect(result.pattern).toBe(pattern);
+        expect(result.or).toContainEqual({ id: { in: ['lead-1'] } });
+    });
+
+    it('не шукає за телефоном, якщо це текст', async () => {
+        expect((await search('Іван 2')).pattern).toBeUndefined();
+    });
+});

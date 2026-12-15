@@ -59,6 +59,12 @@ export class LeadsService {
         const limit: number = filters.limit && filters.limit > 0 ? filters.limit : 20
         const skip: number = (page - 1) * limit
 
+        // Телефони записані по-різному, тому порівнюємо лише цифри
+        const digits = /^[\d\s()+-]+$/.test(filters.search ?? '') ? filters.search!.replace(/\D/g, '') : ''
+        const byPhone = digits
+            ? await this.prisma.$queryRaw<{ id: string }[]>`SELECT id FROM leads WHERE regexp_replace(phone, '[^0-9]', '', 'g') LIKE ${`%${digits}%`}`
+            : []
+
         const where = {
             ...(filters.status && { status: filters.status as LeadStatus }),
             ...(filters.source && { source: filters.source }),
@@ -66,7 +72,7 @@ export class LeadsService {
             ...(filters.search && {
                 OR: [
                     { name: { contains: filters.search, mode: 'insensitive' as const } },
-                    { phone: { contains: filters.search } },
+                    { id: { in: byPhone.map((lead) => lead.id) } },
                     { email: { contains: filters.search, mode: 'insensitive' as const } },
                 ],
             }),
