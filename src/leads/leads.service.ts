@@ -14,7 +14,7 @@ const PRODUCT_SELECT = {
     images: { orderBy: { isMain: 'desc' }, take: 1, select: { url: true } },
 } as const
 
-type LeadStatus = 'NEW' | 'IN_PROGRESS' | 'DONE' | 'CANCELED'
+type LeadStatus = 'NEW' | 'IN_PROGRESS' | 'CALCULATION' | 'OFFER' | 'ORDERED' | 'REJECTED'
 
 type FindAllFilters = {
     status?: string

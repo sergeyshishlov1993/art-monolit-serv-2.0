@@ -17,6 +17,9 @@ export declare class CategoriesController {
         name: string;
         description: string | null;
         imageUrl: string | null;
+        seoTitle: string | null;
+        seoDescription: string | null;
+        parentId: string | null;
         sortOrder: number;
     })[]>;
     findBySlug(slug: string): Promise<{
@@ -40,10 +43,10 @@ export declare class CategoriesController {
             createdAt: Date;
             updatedAt: Date;
             description: string | null;
-            categoryId: string;
-            discountPercent: number | null;
             seoTitle: string | null;
             seoDescription: string | null;
+            categoryId: string;
+            discountPercent: number | null;
         })[];
     } & {
         slug: string;
@@ -54,9 +57,12 @@ export declare class CategoriesController {
         name: string;
         description: string | null;
         imageUrl: string | null;
+        seoTitle: string | null;
+        seoDescription: string | null;
+        parentId: string | null;
         sortOrder: number;
     }>;
-    create(dto: CreateCategoryDto): import(".prisma/client").Prisma.Prisma__CategoryClient<{
+    create(dto: CreateCategoryDto): Promise<{
         slug: string;
         id: string;
         isActive: boolean;
@@ -65,8 +71,11 @@ export declare class CategoriesController {
         name: string;
         description: string | null;
         imageUrl: string | null;
+        seoTitle: string | null;
+        seoDescription: string | null;
+        parentId: string | null;
         sortOrder: number;
-    }, never, import("@prisma/client/runtime/client").DefaultArgs, import(".prisma/client").Prisma.PrismaClientOptions>;
+    }>;
     update(id: string, dto: UpdateCategoryDto): Promise<{
         slug: string;
         id: string;
@@ -76,6 +85,9 @@ export declare class CategoriesController {
         name: string;
         description: string | null;
         imageUrl: string | null;
+        seoTitle: string | null;
+        seoDescription: string | null;
+        parentId: string | null;
         sortOrder: number;
     }>;
     remove(id: string): Promise<{
@@ -87,6 +99,9 @@ export declare class CategoriesController {
         name: string;
         description: string | null;
         imageUrl: string | null;
+        seoTitle: string | null;
+        seoDescription: string | null;
+        parentId: string | null;
         sortOrder: number;
     }>;
 }

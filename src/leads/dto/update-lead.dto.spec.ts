@@ -9,7 +9,7 @@ describe('UpdateLeadDto', () => {
         const body = { name: 'Іван', phone: '+380501112233', email: null, message: null, adminComment: '' };
         expect(await parse(body)).toEqual(body);
         expect(await parse({ email: 'a@b.com' })).toEqual({ email: 'a@b.com' });
-        expect(await parse({ status: 'DONE' })).toEqual({ status: 'DONE' });
+        expect(await parse({ status: 'ORDERED' })).toEqual({ status: 'ORDERED' });
     });
 
     it.each([{ name: '' }, { name: null }, { phone: '' }, { phone: null }, { email: 'not-email' }])('rejects %j', async (body) => {

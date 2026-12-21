@@ -34,6 +34,10 @@ export declare class ProductsService {
                 slug: string;
                 id: string;
                 name: string;
+                parent: {
+                    slug: string;
+                    name: string;
+                } | null;
             };
             _count: {
                 images: number;
@@ -71,10 +75,10 @@ export declare class ProductsService {
             createdAt: Date;
             updatedAt: Date;
             description: string | null;
-            categoryId: string;
-            discountPercent: number | null;
             seoTitle: string | null;
             seoDescription: string | null;
+            categoryId: string;
+            discountPercent: number | null;
         })[];
         total: number;
         page: number;
@@ -116,6 +120,10 @@ export declare class ProductsService {
             slug: string;
             id: string;
             name: string;
+            parent: {
+                slug: string;
+                name: string;
+            } | null;
         };
         targetGroups: {
             slug: string;
@@ -150,10 +158,10 @@ export declare class ProductsService {
         createdAt: Date;
         updatedAt: Date;
         description: string | null;
-        categoryId: string;
-        discountPercent: number | null;
         seoTitle: string | null;
         seoDescription: string | null;
+        categoryId: string;
+        discountPercent: number | null;
     }>;
     create(dto: CreateProductDto): Prisma.Prisma__ProductClient<{
         materials: {
@@ -165,6 +173,10 @@ export declare class ProductsService {
             slug: string;
             id: string;
             name: string;
+            parent: {
+                slug: string;
+                name: string;
+            } | null;
         };
         targetGroups: {
             slug: string;
@@ -180,10 +192,10 @@ export declare class ProductsService {
         createdAt: Date;
         updatedAt: Date;
         description: string | null;
-        categoryId: string;
-        discountPercent: number | null;
         seoTitle: string | null;
         seoDescription: string | null;
+        categoryId: string;
+        discountPercent: number | null;
     }, never, import("@prisma/client/runtime/client").DefaultArgs, Prisma.PrismaClientOptions>;
     update(id: string, dto: UpdateProductDto): Promise<{
         materials: {
@@ -195,6 +207,10 @@ export declare class ProductsService {
             slug: string;
             id: string;
             name: string;
+            parent: {
+                slug: string;
+                name: string;
+            } | null;
         };
         targetGroups: {
             slug: string;
@@ -229,10 +245,10 @@ export declare class ProductsService {
         createdAt: Date;
         updatedAt: Date;
         description: string | null;
-        categoryId: string;
-        discountPercent: number | null;
         seoTitle: string | null;
         seoDescription: string | null;
+        categoryId: string;
+        discountPercent: number | null;
     }>;
     remove(id: string): Promise<{
         title: string;
@@ -243,10 +259,10 @@ export declare class ProductsService {
         createdAt: Date;
         updatedAt: Date;
         description: string | null;
-        categoryId: string;
-        discountPercent: number | null;
         seoTitle: string | null;
         seoDescription: string | null;
+        categoryId: string;
+        discountPercent: number | null;
     }>;
     setMainImage(productId: string, imageId: string): Promise<{
         materials: {
@@ -258,6 +274,10 @@ export declare class ProductsService {
             slug: string;
             id: string;
             name: string;
+            parent: {
+                slug: string;
+                name: string;
+            } | null;
         };
         targetGroups: {
             slug: string;
@@ -292,10 +312,10 @@ export declare class ProductsService {
         createdAt: Date;
         updatedAt: Date;
         description: string | null;
-        categoryId: string;
-        discountPercent: number | null;
         seoTitle: string | null;
         seoDescription: string | null;
+        categoryId: string;
+        discountPercent: number | null;
     }>;
     addSpec(productId: string, dto: CreateSpecDto): Promise<{
         key: string;
@@ -334,6 +354,10 @@ export declare class ProductsService {
             slug: string;
             id: string;
             name: string;
+            parent: {
+                slug: string;
+                name: string;
+            } | null;
         };
         targetGroups: {
             slug: string;
@@ -368,9 +392,9 @@ export declare class ProductsService {
         createdAt: Date;
         updatedAt: Date;
         description: string | null;
-        categoryId: string;
-        discountPercent: number | null;
         seoTitle: string | null;
         seoDescription: string | null;
+        categoryId: string;
+        discountPercent: number | null;
     }>;
 }

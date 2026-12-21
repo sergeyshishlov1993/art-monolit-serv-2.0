@@ -23,6 +23,9 @@ export declare class UploadService implements OnModuleInit {
         name: string;
         description: string | null;
         imageUrl: string | null;
+        seoTitle: string | null;
+        seoDescription: string | null;
+        parentId: string | null;
         sortOrder: number;
     }>;
     uploadHeroSlideImage(slideId: string, file: Express.Multer.File): Promise<{

@@ -36,6 +36,10 @@ export declare class ProductsController {
                 slug: string;
                 id: string;
                 name: string;
+                parent: {
+                    slug: string;
+                    name: string;
+                } | null;
             };
             _count: {
                 images: number;
@@ -73,10 +77,10 @@ export declare class ProductsController {
             createdAt: Date;
             updatedAt: Date;
             description: string | null;
-            categoryId: string;
-            discountPercent: number | null;
             seoTitle: string | null;
             seoDescription: string | null;
+            categoryId: string;
+            discountPercent: number | null;
         })[];
         total: number;
         page: number;
@@ -94,6 +98,10 @@ export declare class ProductsController {
             slug: string;
             id: string;
             name: string;
+            parent: {
+                slug: string;
+                name: string;
+            } | null;
         };
         targetGroups: {
             slug: string;
@@ -109,10 +117,10 @@ export declare class ProductsController {
         createdAt: Date;
         updatedAt: Date;
         description: string | null;
-        categoryId: string;
-        discountPercent: number | null;
         seoTitle: string | null;
         seoDescription: string | null;
+        categoryId: string;
+        discountPercent: number | null;
     }, never, import("@prisma/client/runtime/client").DefaultArgs, import(".prisma/client").Prisma.PrismaClientOptions>;
     addSpec(id: string, dto: CreateSpecDto): Promise<{
         key: string;
@@ -151,6 +159,10 @@ export declare class ProductsController {
             slug: string;
             id: string;
             name: string;
+            parent: {
+                slug: string;
+                name: string;
+            } | null;
         };
         targetGroups: {
             slug: string;
@@ -185,10 +197,10 @@ export declare class ProductsController {
         createdAt: Date;
         updatedAt: Date;
         description: string | null;
-        categoryId: string;
-        discountPercent: number | null;
         seoTitle: string | null;
         seoDescription: string | null;
+        categoryId: string;
+        discountPercent: number | null;
     }>;
     update(id: string, dto: UpdateProductDto): Promise<{
         materials: {
@@ -200,6 +212,10 @@ export declare class ProductsController {
             slug: string;
             id: string;
             name: string;
+            parent: {
+                slug: string;
+                name: string;
+            } | null;
         };
         targetGroups: {
             slug: string;
@@ -234,10 +250,10 @@ export declare class ProductsController {
         createdAt: Date;
         updatedAt: Date;
         description: string | null;
-        categoryId: string;
-        discountPercent: number | null;
         seoTitle: string | null;
         seoDescription: string | null;
+        categoryId: string;
+        discountPercent: number | null;
     }>;
     remove(id: string): Promise<{
         title: string;
@@ -248,10 +264,10 @@ export declare class ProductsController {
         createdAt: Date;
         updatedAt: Date;
         description: string | null;
-        categoryId: string;
-        discountPercent: number | null;
         seoTitle: string | null;
         seoDescription: string | null;
+        categoryId: string;
+        discountPercent: number | null;
     }>;
     findById(id: string): Promise<{
         materials: {
@@ -263,6 +279,10 @@ export declare class ProductsController {
             slug: string;
             id: string;
             name: string;
+            parent: {
+                slug: string;
+                name: string;
+            } | null;
         };
         targetGroups: {
             slug: string;
@@ -297,10 +317,10 @@ export declare class ProductsController {
         createdAt: Date;
         updatedAt: Date;
         description: string | null;
-        categoryId: string;
-        discountPercent: number | null;
         seoTitle: string | null;
         seoDescription: string | null;
+        categoryId: string;
+        discountPercent: number | null;
     }>;
     findBySlug(slug: string): Promise<{
         materials: {
@@ -312,6 +332,10 @@ export declare class ProductsController {
             slug: string;
             id: string;
             name: string;
+            parent: {
+                slug: string;
+                name: string;
+            } | null;
         };
         targetGroups: {
             slug: string;
@@ -346,9 +370,9 @@ export declare class ProductsController {
         createdAt: Date;
         updatedAt: Date;
         description: string | null;
-        categoryId: string;
-        discountPercent: number | null;
         seoTitle: string | null;
         seoDescription: string | null;
+        categoryId: string;
+        discountPercent: number | null;
     }>;
 }

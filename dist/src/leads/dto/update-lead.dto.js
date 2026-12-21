@@ -15,8 +15,10 @@ var LeadStatus;
 (function (LeadStatus) {
     LeadStatus["NEW"] = "NEW";
     LeadStatus["IN_PROGRESS"] = "IN_PROGRESS";
-    LeadStatus["DONE"] = "DONE";
-    LeadStatus["CANCELED"] = "CANCELED";
+    LeadStatus["CALCULATION"] = "CALCULATION";
+    LeadStatus["OFFER"] = "OFFER";
+    LeadStatus["ORDERED"] = "ORDERED";
+    LeadStatus["REJECTED"] = "REJECTED";
 })(LeadStatus || (LeadStatus = {}));
 const IfSent = () => (0, class_validator_1.ValidateIf)((_, value) => value !== undefined);
 class UpdateLeadDto {
@@ -52,6 +54,12 @@ __decorate([
     (0, class_validator_1.IsEnum)(LeadStatus),
     __metadata("design:type", String)
 ], UpdateLeadDto.prototype, "status", void 0);
+__decorate([
+    (0, class_validator_1.IsOptional)(),
+    (0, class_validator_1.IsString)(),
+    (0, class_validator_1.MaxLength)(1000),
+    __metadata("design:type", Object)
+], UpdateLeadDto.prototype, "rejectReason", void 0);
 __decorate([
     (0, class_validator_1.IsOptional)(),
     (0, class_validator_1.IsString)(),

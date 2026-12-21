@@ -3,8 +3,10 @@ import { IsString, IsOptional, IsEnum, IsEmail, IsNotEmpty, MaxLength, ValidateI
 enum LeadStatus {
     NEW = 'NEW',
     IN_PROGRESS = 'IN_PROGRESS',
-    DONE = 'DONE',
-    CANCELED = 'CANCELED',
+    CALCULATION = 'CALCULATION',
+    OFFER = 'OFFER',
+    ORDERED = 'ORDERED',
+    REJECTED = 'REJECTED',
 }
 
 // Имя и телефон можно не передавать, но нельзя очистить (null в базе запрещён)
@@ -35,6 +37,12 @@ export class UpdateLeadDto {
     @IsOptional()
     @IsEnum(LeadStatus)
     status?: LeadStatus;
+
+    // Причина відмови, необов'язкова
+    @IsOptional()
+    @IsString()
+    @MaxLength(1000)
+    rejectReason?: string | null;
 
     @IsOptional()
     @IsString()

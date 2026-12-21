@@ -76,6 +76,7 @@ export declare class LeadsService {
         entryPath: string | null;
         city: string | null;
         status: import(".prisma/client").$Enums.LeadStatus;
+        rejectReason: string | null;
         reminderSentAt: Date | null;
     }>;
     create(dto: CreateLeadDto): Promise<({
@@ -110,6 +111,7 @@ export declare class LeadsService {
         entryPath: string | null;
         city: string | null;
         status: import(".prisma/client").$Enums.LeadStatus;
+        rejectReason: string | null;
         reminderSentAt: Date | null;
     }) | {
         ok: boolean;
@@ -146,6 +148,7 @@ export declare class LeadsService {
         entryPath: string | null;
         city: string | null;
         status: import(".prisma/client").$Enums.LeadStatus;
+        rejectReason: string | null;
         reminderSentAt: Date | null;
     }>;
     remove(id: string): Promise<{
@@ -168,6 +171,7 @@ export declare class LeadsService {
         entryPath: string | null;
         city: string | null;
         status: import(".prisma/client").$Enums.LeadStatus;
+        rejectReason: string | null;
         reminderSentAt: Date | null;
     }>;
 }

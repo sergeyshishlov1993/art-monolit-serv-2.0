@@ -1,8 +1,10 @@
 declare enum LeadStatus {
     NEW = "NEW",
     IN_PROGRESS = "IN_PROGRESS",
-    DONE = "DONE",
-    CANCELED = "CANCELED"
+    CALCULATION = "CALCULATION",
+    OFFER = "OFFER",
+    ORDERED = "ORDERED",
+    REJECTED = "REJECTED"
 }
 export declare class UpdateLeadDto {
     name?: string;
@@ -10,6 +12,7 @@ export declare class UpdateLeadDto {
     email?: string | null;
     message?: string | null;
     status?: LeadStatus;
+    rejectReason?: string | null;
     adminComment?: string;
 }
 export {};

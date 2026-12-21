@@ -36,7 +36,7 @@ export class ProductsService {
     }
 
     private productInclude = {
-        category: { select: { id: true, name: true, slug: true } },
+        category: { select: { id: true, name: true, slug: true, parent: { select: { name: true, slug: true } } } },
         targetGroups: { select: { id: true, name: true, slug: true } },
         materials: { select: { id: true, name: true, slug: true } },
     };

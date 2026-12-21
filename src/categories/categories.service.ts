@@ -1,4 +1,4 @@
-import { Injectable, NotFoundException } from '@nestjs/common';
+import { BadRequestException, Injectable, NotFoundException } from '@nestjs/common';
 import { ConfigService } from '@nestjs/config';
 import { S3Client, DeleteObjectCommand } from '@aws-sdk/client-s3';
 import { PrismaService } from '../prisma/prisma.service';
@@ -67,17 +67,24 @@ export class CategoriesService {
         return category;
     }
 
-    create(dto: CreateCategoryDto) {
+    async create(dto: CreateCategoryDto) {
+        await this.checkParent(null, dto.parentId);
         return this.prisma.category.create({ data: dto });
     }
 
     async update(id: string, dto: UpdateCategoryDto) {
         await this.findById(id);
+        await this.checkParent(id, dto.parentId);
         return this.prisma.category.update({ where: { id }, data: dto });
     }
 
     async remove(id: string) {
         const category = await this.findById(id);
+
+        // Спершу перевірка, інакше фото видалиться, а запис — ні (зовнішній ключ)
+        if (await this.prisma.category.count({ where: { parentId: id } })) {
+            throw new BadRequestException('Спочатку видаліть або перенесіть підкатегорії');
+        }
 
         if (category.imageUrl) {
             const s3Key = this.extractS3Key(category.imageUrl);
@@ -87,6 +94,19 @@ export class CategoriesService {
         }
 
         return this.prisma.category.delete({ where: { id } });
+    }
+
+    // Лише два рівні: батько — категорія верхнього рівня, а в підкатегорії не може бути своїх підкатегорій
+    private async checkParent(id: string | null, parentId?: string | null) {
+        if (!parentId) return;
+        if (parentId === id) throw new BadRequestException('Категорія не може бути батьківською сама для себе');
+
+        const parent = await this.prisma.category.findUnique({ where: { id: parentId } });
+        if (!parent) throw new BadRequestException('Батьківську категорію не знайдено');
+        if (parent.parentId) throw new BadRequestException('Підкатегорія не може бути батьківською');
+        if (id && await this.prisma.category.count({ where: { parentId: id } })) {
+            throw new BadRequestException('Категорія з підкатегоріями не може стати підкатегорією');
+        }
     }
 
     private async findById(id: string) {

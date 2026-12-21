@@ -1,4 +1,4 @@
-import { IsString, IsOptional, IsInt, IsBoolean } from 'class-validator';
+import { IsString, IsOptional, IsInt, IsBoolean, IsUUID } from 'class-validator';
 
 export class UpdateCategoryDto {
     @IsOptional()
@@ -16,6 +16,19 @@ export class UpdateCategoryDto {
     @IsOptional()
     @IsString()
     imageUrl?: string;
+
+    @IsOptional()
+    @IsString()
+    seoTitle?: string;
+
+    @IsOptional()
+    @IsString()
+    seoDescription?: string;
+
+    // null — зробити категорію верхнього рівня
+    @IsOptional()
+    @IsUUID()
+    parentId?: string | null;
 
     @IsOptional()
     @IsInt()

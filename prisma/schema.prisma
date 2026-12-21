@@ -9,8 +9,10 @@ datasource db {
 enum LeadStatus {
   NEW
   IN_PROGRESS
-  DONE
-  CANCELED
+  CALCULATION
+  OFFER
+  ORDERED
+  REJECTED
 }
 
 enum AdminRole {
@@ -30,12 +32,20 @@ model Category {
   slug           String          @unique
   description    String?
   imageUrl       String?
+  seoTitle       String?
+  seoDescription String?
+  // Подкатегорія: лише два рівні, батька з підкатегоріями видалити не можна
+  parentId       String?         @db.Uuid
+  parent         Category?       @relation("CategoryChildren", fields: [parentId], references: [id], onDelete: Restrict)
+  children       Category[]      @relation("CategoryChildren")
   sortOrder      Int             @default(0)
   isActive       Boolean         @default(true)
   createdAt      DateTime        @default(now())
   updatedAt      DateTime        @updatedAt
   products       Product[]
   portfolioWorks PortfolioWork[]
+
+  @@index([parentId])
 
   @@map("categories")
 }
@@ -180,6 +190,7 @@ model Lead {
   message      String?
   productId    String?    @db.Uuid
   status       LeadStatus @default(NEW)
+  rejectReason String?
   source       String     @default("site")
   pixel        String?
   adminComment String?

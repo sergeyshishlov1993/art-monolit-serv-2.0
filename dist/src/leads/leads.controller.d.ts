@@ -38,6 +38,7 @@ export declare class LeadsController {
         entryPath: string | null;
         city: string | null;
         status: import(".prisma/client").$Enums.LeadStatus;
+        rejectReason: string | null;
         reminderSentAt: Date | null;
     }) | {
         ok: boolean;
@@ -101,6 +102,7 @@ export declare class LeadsController {
         entryPath: string | null;
         city: string | null;
         status: import(".prisma/client").$Enums.LeadStatus;
+        rejectReason: string | null;
         reminderSentAt: Date | null;
     }>;
     update(id: string, dto: UpdateLeadDto): Promise<{
@@ -135,6 +137,7 @@ export declare class LeadsController {
         entryPath: string | null;
         city: string | null;
         status: import(".prisma/client").$Enums.LeadStatus;
+        rejectReason: string | null;
         reminderSentAt: Date | null;
     }>;
     remove(id: string): Promise<{
@@ -157,6 +160,7 @@ export declare class LeadsController {
         entryPath: string | null;
         city: string | null;
         status: import(".prisma/client").$Enums.LeadStatus;
+        rejectReason: string | null;
         reminderSentAt: Date | null;
     }>;
 }
@@ -204,6 +208,7 @@ export declare class CrmLeadsController {
         entryPath: string | null;
         city: string | null;
         status: import(".prisma/client").$Enums.LeadStatus;
+        rejectReason: string | null;
         reminderSentAt: Date | null;
     }>;
     findForCrm(id: string, request: Request): Promise<{

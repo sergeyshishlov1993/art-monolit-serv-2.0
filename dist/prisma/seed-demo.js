@@ -115,7 +115,7 @@ async function main() {
     const leadsToAdd = Math.max(0, 40 - (await prisma.lead.count()));
     if (leadsToAdd > 0) {
         const names = ['Олена Коваль', 'Андрій Мельник', 'Ірина Шевченко', 'Василь Бондар', 'Наталія Ткачук', 'Сергій Кравець', 'Оксана Мороз', 'Петро Лисенко', 'Марина Гончар', 'Дмитро Савченко', 'Тетяна Павленко', 'Юрій Руденко'];
-        const statuses = ['NEW', 'NEW', 'IN_PROGRESS', 'DONE', 'CANCELED', 'NEW', 'IN_PROGRESS', 'DONE', 'NEW', 'DONE'];
+        const statuses = ['NEW', 'NEW', 'IN_PROGRESS', 'ORDERED', 'REJECTED', 'NEW', 'CALCULATION', 'OFFER', 'NEW', 'ORDERED'];
         const sources = ['product_page', 'contact_page', 'product_page', 'contact_page', 'phone', 'telegram', 'viber', 'instagram'];
         const messages = [null, 'Підкажіть вартість і терміни', 'Потрібен розрахунок <2 пам\'ятники> & доставка', 'Хочу такий самий, як на фото. Додам портрет.', 'Телефонуйте після 18:00'];
         const products = await prisma.product.findMany({ take: 30 });

@@ -65,15 +65,20 @@ let CategoriesService = class CategoriesService {
             throw new common_1.NotFoundException('Category not found');
         return category;
     }
-    create(dto) {
+    async create(dto) {
+        await this.checkParent(null, dto.parentId);
         return this.prisma.category.create({ data: dto });
     }
     async update(id, dto) {
         await this.findById(id);
+        await this.checkParent(id, dto.parentId);
         return this.prisma.category.update({ where: { id }, data: dto });
     }
     async remove(id) {
         const category = await this.findById(id);
+        if (await this.prisma.category.count({ where: { parentId: id } })) {
+            throw new common_1.BadRequestException('Спочатку видаліть або перенесіть підкатегорії');
+        }
         if (category.imageUrl) {
             const s3Key = this.extractS3Key(category.imageUrl);
             if (s3Key) {
@@ -81,6 +86,20 @@ let CategoriesService = class CategoriesService {
             }
         }
         return this.prisma.category.delete({ where: { id } });
+    }
+    async checkParent(id, parentId) {
+        if (!parentId)
+            return;
+        if (parentId === id)
+            throw new common_1.BadRequestException('Категорія не може бути батьківською сама для себе');
+        const parent = await this.prisma.category.findUnique({ where: { id: parentId } });
+        if (!parent)
+            throw new common_1.BadRequestException('Батьківську категорію не знайдено');
+        if (parent.parentId)
+            throw new common_1.BadRequestException('Підкатегорія не може бути батьківською');
+        if (id && await this.prisma.category.count({ where: { parentId: id } })) {
+            throw new common_1.BadRequestException('Категорія з підкатегоріями не може стати підкатегорією');
+        }
     }
     async findById(id) {
         const category = await this.prisma.category.findUnique({ where: { id } });
