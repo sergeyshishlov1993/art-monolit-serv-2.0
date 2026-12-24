@@ -83,9 +83,16 @@ export class CrmLeadsController {
         @Query('city') city?: string,
         @Query('search') search?: string,
         @Query('page') page?: string,
+        @Query('limit') limit?: string,
     ) {
         this.checkToken(request);
-        return this.leadsService.findAll({ status, city, search, page: page ? parseInt(page, 10) : undefined });
+        return this.leadsService.findAll({
+            status,
+            city,
+            search,
+            page: page ? parseInt(page, 10) : undefined,
+            limit: limit ? Math.min(parseInt(limit, 10), 100) : undefined,
+        });
     }
 
     @Put(':id')
